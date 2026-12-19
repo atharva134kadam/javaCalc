@@ -1,6 +1,6 @@
 # Java Calculator with GitHub Actions CI/CD
 
-[![Java CI](https://github.com/<user>/<repo>/actions/workflows/java-ci.yml/badge.svg)](https://github.com/<user>/<repo>/actions/workflows/java-ci.yml)
+[![Java CI](https://github.com/atharva134kadam/javaCalc/actions/workflows/java-ci.yml/badge.svg)](https://github.com/atharva134kadam/javaCalc/actions/workflows/java-ci.yml)
 
 A hands-on Java calculator project demonstrating Maven, JUnit 5, Git, GitHub, and GitHub Actions CI/CD.
 

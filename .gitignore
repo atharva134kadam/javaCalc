@@ -1,0 +1,9 @@
+target/
+!.gitignore
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store
+*.log
