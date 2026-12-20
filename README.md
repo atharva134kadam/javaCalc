@@ -1,71 +1,65 @@
-# Java Calculator with GitHub Actions CI/CD
+# Auth App — Registration & Login
 
-[![Java CI](https://github.com/atharva134kadam/javaCalc/actions/workflows/java-ci.yml/badge.svg)](https://github.com/atharva134kadam/javaCalc/actions/workflows/java-ci.yml)
+A simple registration and signup system built with **HTML, CSS, PHP, MySQL, and Docker**.
 
-A hands-on Java calculator project demonstrating Maven, JUnit 5, Git, GitHub, and GitHub Actions CI/CD.
+## Tech stack
 
-## Features
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript
+- **Backend:** PHP (plain, no framework)
+- **Database:** MySQL 8.0
+- **Containerization:** Docker + Docker Compose
 
-- Five operations: addition, subtraction, multiplication, division, modulus
-- Safe zero handling — division/modulus by zero throw `ArithmeticException`
-- JUnit 5 unit tests covering all operations and zero guards
-- GitHub Actions CI that compiles, tests, and archives the JAR on every push
+## Pages
+
+- `index.html` — Login page
+- `register.html` — Registration / signup page
+
+## API
+
+- `POST /api/register.php` — creates a new user (username, email, password)
+- `POST /api/login.php` — authenticates a user (email, password)
+
+## Run with Docker
+
+```bash
+# Start MySQL + PHP/Apache
+docker compose up -d --build
+
+# Open in browser
+# Login:     http://localhost:8081/index.html
+# Register:  http://localhost:8081/register.html
+# API:       http://localhost:8081/api/register.php
+#            http://localhost:8081/api/login.php
+
+# Stop
+docker compose down
+```
+
+## MySQL credentials (docker-compose)
+
+- Host: `localhost` (mapped `3307` → container `3306`)
+- Database: `authdb`
+- User: `authuser` / `authpass`
+- Root: `rootpass`
+
+The database and `users` table are auto-created from `db/init.sql` on first startup.
 
 ## Project structure
 
 ```
-src/main/java/com/chatura/calculator/
-  Calculator.java   # business logic
-  Main.java         # entry point
-src/test/java/com/chatura/calculator/
-  CalculatorTest.java   # JUnit 5 tests
-.github/workflows/
-  java-ci.yml       # GitHub Actions CI/CD pipeline
-pom.xml             # Maven build configuration
+index.html            # Login page
+register.html         # Registration page
+style.css             # Shared styles
+script.js             # Frontend API calls
+api/register.php      # Register endpoint
+api/login.php         # Login endpoint
+db/init.sql           # MySQL schema (auto-run)
+Dockerfile            # PHP + Apache image
+docker-compose.yml    # MySQL + App services
 ```
 
-## Build and test locally
+## Notes
 
-```bash
-# Compile
-mvn compile
-
-# Run tests
-mvn test
-
-# Package into a JAR
-mvn package
-
-# Run the application
-java -cp target/classes com.chatura.calculator.Main
-```
-
-Expected output:
-
-```
-JAVA CALCULATOR
-Addition: 15
-Subtraction: 5
-Multiplication: 50
-Division: 2.0
-Modulus: 1
-```
-
-## CI/CD
-
-Pushes and pull requests to `main` trigger the `Java CI` workflow, which:
-
-1. Checks out the repository
-2. Installs JDK 21 (Temurin) with Maven dependency caching
-3. Runs `mvn -B test` to compile and execute JUnit tests
-4. Runs `mvn -B package` to build the JAR
-5. Uploads the JAR as a workflow artifact for download
-
-View runs under the **Actions** tab of the repository.
-
-## Next steps
-
-- Add an interactive console loop using `Scanner`
-- Measure code coverage with JaCoCo
-- Extend `java-ci.yml` to publish releases automatically
-# javaCalc
+- Passwords are hashed with `password_hash()` / `password_verify()`.
+- CORS headers allow local frontend → API calls.
+- Duplicate username/email and invalid credentials are handled with JSON errors.
